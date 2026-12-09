@@ -12,8 +12,33 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: pytest -q
-  docker-compose-check:
+  docker-compose-smoke-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose config
+      - name: Build and start the API and database
+        run: docker compose up --build --detach
+        env:
+          POSTGRES_PASSWORD: wiremit_ci_password
+      - name: Check the API and create a transfer
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:8000/health; then
+              echo
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              docker compose logs
+              exit 1
+            fi
+            sleep 2
+          done
+
+          response=$(curl --fail --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -d '{"customerId":1,"recipientId":1,"amount":"50.00"}' \
+            http://localhost:8000/transfers)
+          echo "$response" | grep -q '"fee":"2.00"'
+      - name: Stop containers
+        if: always()
+        run: docker compose down --volumes
