@@ -1,53 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Wiremit | Transfer Console</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiremit Transfers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">W</span><span>wiremit<span class="brand-dot">.</span></span></div>
-    <div class="side-label">WORKSPACE</div>
-    <a class="nav active" href="#"><span>▦</span> Overview</a>
-    <a class="nav" href="#transfers"><span>⇄</span> Transfers</a>
-    <div class="sidebar-bottom"><div class="secure"><span class="pulse"></span> Development workspace<br><small>Payments are not connected</small></div><div class="profile"><div class="avatar">TM</div><div><b>Tatenda Machingambi</b><small>Engineering Trainee</small></div></div></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><div><span class="eyebrow">TRANSFER OPERATIONS</span><h1>Transfer overview</h1><p class="muted">A clear view of customer transfers and their status.</p></div><div class="top-actions"><span class="live"><i></i> Transfer API</span><button class="icon-btn" title="Refresh" onclick="loadTransfers()">↻</button></div></header>
-    <section class="hero">
-      <div><span class="hero-kicker">WIREMIT TRANSFERS</span><h2>Move money with<br><em>clarity and confidence.</em></h2><p>Create a transfer, review its fee, and keep track of its progress.</p><button class="primary-btn" onclick="document.getElementById('amount').focus()">＋ New transfer</button></div>
-      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="coin">$</div><div class="float-card card-a">↗ <b>3%</b><small>Transfer fee</small></div><div class="float-card card-b"><span class="mini-check">✓</span><b>Protected</b><small>Validated requests</small></div></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Wiremit home"><span>W</span> wiremit</a>
+    <div class="account"><b>Tatenda Machingambi</b><small>Engineering Trainee</small></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">TRANSFER SERVICE</p><h1>Send money home</h1>
+        <p>Choose a saved recipient. Your fee and total are shown before you send.</p></div>
+      <span class="notice">Payment processing is not connected</span>
     </section>
-    <section class="stats">
-      <article class="stat"><div class="stat-top"><span>Total transfers</span><span class="stat-icon">⇄</span></div><strong id="total-count">—</strong><small>All recorded transactions</small></article>
-      <article class="stat"><div class="stat-top"><span>Pending</span><span class="stat-icon amber">◷</span></div><strong id="pending-count">—</strong><small>Awaiting processing</small></article>
-      <article class="stat"><div class="stat-top"><span>Paid volume</span><span class="stat-icon green">$</span></div><strong id="paid-volume">—</strong><small>USD transfer amount</small></article>
-      <article class="stat"><div class="stat-top"><span>System status</span><span class="stat-icon green">✓</span></div><strong class="status-word" id="health-status">Checking</strong><small>Database connectivity</small></article>
-    </section>
-    <section class="content-grid" id="transfers">
-      <article class="panel create-panel">
-        <div class="panel-heading"><div><span class="eyebrow">QUICK ACTION</span><h3>Create a transfer</h3></div><span class="step">01 / 02</span></div>
+
+    <div class="layout">
+      <section class="card">
+        <h2>New transfer</h2>
         <form id="transfer-form">
-          <label for="customer">Customer ID</label><select id="customer" required><option value="1">1 · John Moyo</option><option value="2">2 · Peter Dube</option><option value="3">3 · Sarah Ndlovu</option></select>
-          <label for="recipient">Saved recipient ID</label><select id="recipient" required><option value="1">1 · Mary (John)</option><option value="2">2 · James (John)</option><option value="3">3 · David (Peter)</option><option value="4">4 · Grace (Sarah)</option></select>
-          <label for="amount">Amount <span>USD</span></label><div class="amount-wrap"><span>$</span><input id="amount" type="number" min="10" max="1000" step="0.01" placeholder="100.00" required></div>
-          <div class="fee-preview"><span>Estimated fee <b id="fee">$3.00</b></span><span>Total <b id="total">$103.00</b></span></div>
-          <button class="primary-btn full" type="submit">Create transfer <span>→</span></button><p class="form-note" id="form-message">Amount must be between $10 and $1,000.</p>
+          <label for="customer">From</label>
+          <select id="customer" required>
+            <option value="1">John Moyo</option>
+            <option value="2">Peter Dube</option>
+            <option value="3">Sarah Ndlovu</option>
+          </select>
+
+          <label for="recipient">To</label>
+          <select id="recipient" required></select>
+
+          <label for="amount">Amount <span>(USD)</span></label>
+          <input id="amount" type="number" inputmode="decimal" min="10" max="1000"
+                 step="0.01" placeholder="100.00" required>
+
+          <div class="receipt" aria-live="polite">
+            <div><span>Amount</span><b id="amount-total">$0.00</b></div>
+            <div><span>Transfer fee</span><b id="fee-total">$0.00</b></div>
+            <div class="grand-total"><span>You pay</span><b id="pay-total">$0.00</b></div>
+          </div>
+          <button class="primary" id="send" type="submit">Create transfer</button>
+          <p class="message" id="message" role="status"></p>
         </form>
-      </article>
-      <article class="panel list-panel">
-        <div class="panel-heading"><div><span class="eyebrow">ACTIVITY</span><h3>Recent transfers</h3></div><button class="text-btn" onclick="loadTransfers()">Refresh ↻</button></div>
-        <div class="filters"><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>PENDING</option><option>PAID</option><option>FAILED</option><option>CANCELLED</option></select><span class="muted" id="list-caption">Latest activity</span></div>
-        <div class="table-wrap"><table><thead><tr><th>RECIPIENT</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="transfer-rows"><tr><td colspan="4" class="empty">Loading transfers…</td></tr></tbody></table></div>
-        <div class="list-footer">Recent activity · USD · Newest first</div>
-      </article>
-    </section>
-    <footer>WI R E M I T <span>Transfer operations · USD</span></footer>
+      </section>
+
+      <section class="card">
+        <div class="list-heading">
+          <h2>Recent transfers</h2>
+          <label class="filter-label" for="status-filter">Status</label>
+          <select id="status-filter" aria-label="Filter transfers by status">
+            <option value="">All</option>
+            <option>PENDING</option><option>PAID</option>
+            <option>FAILED</option><option>CANCELLED</option>
+          </select>
+        </div>
+        <ul class="transfers" id="transfers" aria-live="polite"></ul>
+      </section>
+    </div>
   </main>
-</div>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
-</body></html>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
