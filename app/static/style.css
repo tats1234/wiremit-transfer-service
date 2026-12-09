@@ -1,26 +1,14 @@
 :root {
-  color-scheme: light dark;
-  --bg: #eef3ee;
+  color-scheme: light;
+  --bg: #fff;
   --ink: #10271b;
   --muted: #5d7367;
   --line: #d5e0d7;
   --green: #17a35a;
-  --card: #fff;
+  --card: rgba(255, 255, 255, 0.9);
+  --field: rgba(23, 163, 90, 0.055);
   --amber: #986000;
   --red: #b3261e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1710;
-    --ink: #e6f2ea;
-    --muted: #9aafa2;
-    --line: #2a4032;
-    --green: #2ecc7a;
-    --card: #112117;
-    --amber: #f0b04a;
-    --red: #ff8a80;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -42,12 +30,12 @@ h1 { margin: 4px 0; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.04em; }
 .intro p:last-child { margin: 4px 0 0; }
 .notice { padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; padding-bottom: 48px; }
-.card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 12px 32px rgba(16, 39, 27, 0.04); }
 h2 { margin: 0 0 14px; font-size: 19px; }
 label { display: block; margin: 14px 0 6px; font-weight: 600; }
-select, input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); color: var(--ink); font: inherit; }
+select, input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--field); color: var(--ink); font: inherit; }
 select:focus, input:focus, button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.receipt { margin: 18px 0; padding: 13px 15px; border: 1px dashed var(--line); border-radius: 12px; background: var(--bg); }
+.receipt { margin: 18px 0; padding: 13px 15px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(23, 163, 90, 0.045); }
 .receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; color: var(--muted); }
 .receipt b { color: var(--ink); }
 .receipt .grand-total { margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 17px; font-weight: 700; }
