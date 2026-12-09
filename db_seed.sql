@@ -1,4 +1,4 @@
--- Safe, fictional demonstration data only. Loaded by PostgreSQL on first volume creation.
+-- Fictional customer and transfer records for development and CI.
 INSERT INTO customers (id, name, email) VALUES
 (1,'John Moyo','john@example.test'),(2,'Peter Dube','peter@example.test'),(3,'Sarah Ndlovu','sarah@example.test')
 ON CONFLICT (id) DO NOTHING;

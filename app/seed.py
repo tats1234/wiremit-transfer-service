@@ -23,7 +23,7 @@ def seed_database():
     db.session.add_all(recipients)
     db.session.flush()
     now = datetime.now(timezone.utc)
-    sample = [
+    transfers = [
         (0, 0, "100.00", "PENDING", 2),
         (0, 1, "50.00", "PAID", 30),
         (1, 2, "66.67", "PENDING", 90),
@@ -35,7 +35,7 @@ def seed_database():
         (1, 2, "120.00", "FAILED", 70),
         (0, 0, "25.00", "PENDING", 0),
     ]
-    for ci, ri, amount, status, hours in sample:
+    for ci, ri, amount, status, hours in transfers:
         value = Decimal(amount)
         fee = max((value * Decimal("0.03")).quantize(Decimal("0.01")), Decimal("2.00"))
         db.session.add(Transfer(customer_id=customers[ci].id, recipient_id=recipients[ri].id,

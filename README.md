@@ -1,6 +1,6 @@
 ﻿# Wiremit Transfer Service
 
-A small Flask demo for the Graduate Trainee practical. It stores sample USD transfers; it does not move real money.
+A Flask service for creating and tracking USD transfers. It records transfer details but does not process payments.
 
 ## Run with Docker
 
@@ -14,11 +14,11 @@ A small Flask demo for the Graduate Trainee practical. It stores sample USD tran
 
 4. Open <http://localhost:8000> for the dashboard. Stop with `Ctrl+C`.
 
-PostgreSQL loads `schema.sql` and `db_seed.sql` when its data volume is first created. To reload the fictional sample data, run `docker compose down -v` and start again. This removes the local database volume.
+PostgreSQL loads `schema.sql` and `db_seed.sql` when its data volume is first created. To reload the fictional example records, run `docker compose down -v` and start again. This removes the local database volume.
 
 ## Run locally
 
-Python 3.12 and PostgreSQL are recommended. For a quick SQLite demo, open a terminal in this folder and run:
+Python 3.12 and PostgreSQL are recommended. To run locally with SQLite, open a terminal in this folder and run:
 
 ```bash
 python -m venv .venv
@@ -28,7 +28,7 @@ pip install -r requirements.txt
 python -m flask --app wsgi run --debug
 ```
 
-SQLite is the default for local development and creates fictional sample data on first start. Set `DATABASE_URL` to use PostgreSQL. The app reads database settings from the environment.
+SQLite is the default for local development and creates fictional example records on first start. Set `DATABASE_URL` to use PostgreSQL. The app reads database settings from the environment.
 
 ## Tests
 
@@ -62,6 +62,6 @@ Amounts must be USD 10–1,000 with up to two decimal places. The fee is 3%, rou
 
 ## Focus and next steps
 
-I focused on backend correctness: money uses `Decimal`, inputs are validated, database constraints protect stored values, and tests cover creation, lookup, filtering, cancellation and invalid input. I added a small dashboard so the service is easy to demonstrate. With more time, I would add authentication, migrations and PostgreSQL integration tests.
+I focused on backend correctness: money uses `Decimal`, inputs are validated, database constraints protect stored values, and tests cover creation, lookup, filtering, cancellation and invalid input. The dashboard makes the main transfer actions easy to review. With more time, I would add authentication, migrations and PostgreSQL integration tests.
 
-Assumptions: transfer amounts are USD and have at most two decimal places. This demo has no login or payment provider and must not be used to process real payments.
+Assumptions: transfer amounts are USD and have at most two decimal places. Authentication and payment-provider integration are outside this first version, so it does not process real payments.

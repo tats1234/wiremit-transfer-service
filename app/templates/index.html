@@ -14,12 +14,12 @@
     <div class="side-label">WORKSPACE</div>
     <a class="nav active" href="#"><span>▦</span> Overview</a>
     <a class="nav" href="#transfers"><span>⇄</span> Transfers</a>
-    <div class="sidebar-bottom"><div class="secure"><span class="pulse"></span> Demo environment<br><small>No real money moves</small></div><div class="profile"><div class="avatar">GT</div><div><b>Graduate Trainee</b><small>Engineering demo</small></div></div></div>
+    <div class="sidebar-bottom"><div class="secure"><span class="pulse"></span> Development workspace<br><small>Payments are not connected</small></div><div class="profile"><div class="avatar">TM</div><div><b>Tatenda Machingambi</b><small>Engineering Trainee</small></div></div></div>
   </aside>
   <main class="main">
-    <header class="topbar"><div><span class="eyebrow">ENGINEERING PRACTICAL / DEMO</span><h1>Transfer overview</h1><p class="muted">A simple, secure foundation for customer transfers.</p></div><div class="top-actions"><span class="live"><i></i> API environment</span><button class="icon-btn" title="Refresh" onclick="loadTransfers()">↻</button></div></header>
+    <header class="topbar"><div><span class="eyebrow">TRANSFER OPERATIONS</span><h1>Transfer overview</h1><p class="muted">A clear view of customer transfers and their status.</p></div><div class="top-actions"><span class="live"><i></i> Transfer API</span><button class="icon-btn" title="Refresh" onclick="loadTransfers()">↻</button></div></header>
     <section class="hero">
-      <div><span class="hero-kicker">TRANSFER SERVICE</span><h2>Move money with<br><em>clarity and confidence.</em></h2><p>Create and manage sample USD transfers. This assessment demo does not connect to a payment network.</p><button class="primary-btn" onclick="document.getElementById('amount').focus()">＋ New transfer</button></div>
+      <div><span class="hero-kicker">WIREMIT TRANSFERS</span><h2>Move money with<br><em>clarity and confidence.</em></h2><p>Create a transfer, review its fee, and keep track of its progress.</p><button class="primary-btn" onclick="document.getElementById('amount').focus()">＋ New transfer</button></div>
       <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="coin">$</div><div class="float-card card-a">↗ <b>3%</b><small>Transfer fee</small></div><div class="float-card card-b"><span class="mini-check">✓</span><b>Protected</b><small>Validated requests</small></div></div>
     </section>
     <section class="stats">
@@ -43,10 +43,10 @@
         <div class="panel-heading"><div><span class="eyebrow">ACTIVITY</span><h3>Recent transfers</h3></div><button class="text-btn" onclick="loadTransfers()">Refresh ↻</button></div>
         <div class="filters"><select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>PENDING</option><option>PAID</option><option>FAILED</option><option>CANCELLED</option></select><span class="muted" id="list-caption">Latest activity</span></div>
         <div class="table-wrap"><table><thead><tr><th>RECIPIENT</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="transfer-rows"><tr><td colspan="4" class="empty">Loading transfers…</td></tr></tbody></table></div>
-        <div class="list-footer">Sample records · USD · Newest first</div>
+        <div class="list-footer">Recent activity · USD · Newest first</div>
       </article>
     </section>
-    <footer>WI R E M I T <span>Engineering practical demo · No real payments processed</span></footer>
+    <footer>WI R E M I T <span>Transfer operations · USD</span></footer>
   </main>
 </div>
 <script src="{{ url_for('static', filename='app.js') }}"></script>

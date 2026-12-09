@@ -8,7 +8,7 @@ function updatePreview(){
 $("amount").addEventListener("input",updatePreview);
 $("status-filter").addEventListener("change",loadTransfers);
 $("customer").addEventListener("change",()=>{
-  // The UI only offers recipients belonging to the selected sample customer.
+  // Keep the recipient list matched to the selected customer.
   const options={1:[[1,"Mary"],[2,"James"]],2:[[3,"David"]],3:[[4,"Grace"]]};
   $("recipient").innerHTML=options[$("customer").value].map(([id,name])=>`<option value="${id}">${id} · ${name}</option>`).join("");
 });
