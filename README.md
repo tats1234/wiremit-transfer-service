@@ -36,7 +36,7 @@ SQLite is the default for local development and creates fictional sample data on
 pytest -q
 ```
 
-Tests use a temporary in-memory SQLite database. GitHub Actions runs them on pushes and pull requests and checks the Compose configuration.
+Tests use a temporary in-memory SQLite database. On every push and pull request, GitHub Actions runs the tests and builds the Docker images, starts the API and PostgreSQL database, and checks the live health endpoint.
 
 ## API
 
